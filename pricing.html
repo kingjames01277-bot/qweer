@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE GOLDEN HOURS GYM - Pricing</title>
+
+  <!-- FontAwesome Icons for Social, Trophy & Arrow Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- AOS Scroll Animation CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <style>
+    /* ==========================================
+       1. CORE DARK MODE & GOLDEN NEON VARIABLES
+       ========================================== */
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.08);
+      --text-main: #ffffff;
+      --text-muted: #a0a0ab;
+      --gold-primary: #ffb703; /* Electric Gold */
+      --gold-glow: rgba(255, 183, 3, 0.45);
+      --border-color: #24242c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================
+       2. HEADER & NAVIGATION BAR
+       ========================================== */
+    header {
+      background: rgba(10, 10, 12, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold-primary);
+      text-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-primary);
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    /* ==========================================
+       3. HERO SECTION & BANNER
+       ========================================== */
+    #pricing {
+      padding: 60px 0;
+    }
+
+    .hero-content {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      color: var(--gold-primary);
+      text-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    .hero-img {
+      width: 100%;
+      max-width: 1100px;
+      height: auto;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+
+    .hero-img:hover {
+      transform: scale(1.01);
+      border-color: var(--gold-primary);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================
+       4. GLASSMORPHIC PRICING GRID & CARDS
+       ========================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 10px;
+      margin-bottom: 80px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      padding: 40px 30px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #ffb703, #e63946);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-8px);
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 183, 3, 0.4);
+      box-shadow: 0 12px 40px 0 rgba(255, 183, 3, 0.25);
+    }
+
+    .price-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .price-card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .price-card li {
+      color: #dcdcdc;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 14px 0;
+      background-color: transparent;
+      color: var(--gold-primary);
+      border: 2px solid var(--gold-primary);
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--gold-primary);
+      color: #000;
+      box-shadow: 0 0 20px var(--gold-glow);
+      transform: scale(1.02);
+    }
+
+    /* Highlighted Featured Card */
+    .price-card.popular {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 25px rgba(255, 183, 3, 0.2);
+    }
+
+    .price-card.popular::before {
+      transform: scaleX(1); /* Keeps top bar visible for popular card */
+    }
+
+    /* ==========================================
+       5. CTA BANNER SECTION
+       ========================================== */
+    .cta-section {
+      background: linear-gradient(135deg, #141418 0%, #0a0a0c 100%);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 60px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .cta-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-content p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-join {
+      padding: 16px 40px;
+      background-color: var(--gold-primary);
+      color: #000000;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      animation: pulseGlow 2s infinite ease-in-out;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-join:hover {
+      transform: scale(1.08);
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0px rgba(255, 183, 3, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(255, 183, 3, 0.9); }
+      100% { box-shadow: 0 0 0px rgba(255, 183, 3, 0.4); }
+    }
+
+    /* ==========================================
+       6. CUSTOM INTEGRATED FOOTER STYLES
+       ========================================== */
+    .footer-section {
+      background-color: #070709;
+      color: #ffffff;
+      padding: 60px 10% 40px 10%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      position: relative;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .logo-placeholder {
+      background-color: #111;
+      border: 3px solid var(--gold-primary);
+      padding: 10px 15px;
+      width: fit-content;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: -1px;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .logo-placeholder span {
+      color: var(--gold-primary);
+      background: transparent;
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .badge-nextdoor {
+      display: flex;
+      align-items: center;
+      background-color: #00a86b;
+      color: white;
+      border-radius: 4px;
+      overflow: hidden;
+      width: fit-content;
+      box-shadow: 0 4px 15px rgba(0, 168, 107, 0.3);
+    }
+
+    .badge-award {
+      background-color: var(--gold-primary);
+      padding: 10px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-award i {
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+
+    .badge-text {
+      padding: 10px 15px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .badge-text span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: normal;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .footer-col h3 {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold-primary);
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+
+    .social-icons a:hover {
+      background-color: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: #000000;
+      transform: translateY(-4px);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    .scroll-top {
+      position: absolute;
+      bottom: 20px;
+      right: 10%;
+      background-color: var(--gold-primary);
+      color: #000000;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 0 15px var(--gold-glow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 0 25px var(--gold-primary);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 38px;
+      }
+      #pricing {
+        padding: 60px 15px;
+      }
+      .cta-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 5%;
+      }
+      .btn-join {
+        width: 100%;
+        text-align: center;
+      }
+      .footer-section {
+        padding: 40px 5%;
+        grid-template-columns: 1fr;
+      }
+      .scroll-top {
+        right: 5%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="home">
+        <div class="container navbar">
+            <a href="#home" class="logo">GOLDEN<span>HOURS</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="pricing.html" class="active">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about us">About Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero & Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-down" data-aos-duration="1000">
+                <h1>THE GOLDEN HOURS GYM</h1>
+                <img src="pricing.png" alt="Pricing Banner" class="hero-img">
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Membership Plans</h2>
+            
+            <div class="pricing-grid">
+                
+                <!-- Basic Card -->
+                <div class="price-card" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <h3>Basic</h3>
+                        <div class="price"> ₹500<span>/month</span></div>
+                        <ul>
+                            <li>✓ Access to Gym Floor</li>
+                            <li>✓ Standard Locker Room</li>
+                            <li>✓ 1 Free Trainer Orientation</li>
+                        </ul>
+                    </div>
+                    <a href="registration.html" class="btn">Select Plan</a>
+                </div>
+
+                <!-- Elite Card (Highlighted Glassmorphic) -->
+                <div class="price-card popular" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <h3>Elite</h3>
+                        <div class="price"> ₹1000<span>/month</span></div>
+                        <ul>
+                            <li>✓ 24/7 Full Facility Access</li>
+                            <li>✓ All Group Fitness Classes</li>
+                            <li>✓ Personalized Workout Plans</li>
+                            <li>✓ 2 Hydro-Massages Per Month</li>
+                        </ul>
+                    </div>
+                    <a href="registration.html" class="btn" style="background: var(--gold-primary); color: #000;">Select Plan</a>
+                </div>
+
+                <!-- VIP Card -->
+                <div class="price-card" data-aos="fade-up" data-aos-delay="300">
+                    <div>
+                        <h3>VIP Pass</h3>
+                        <div class="price"> ₹2000<span>/month</span></div>
+                        <ul>
+                            <li>✓ Everything in Elite Plan</li>
+                            <li>✓ 1-on-1 Personal Trainer</li>
+                            <li>✓ Custom Nutrition & Diet Plans</li>
+                            <li>✓ Complimentary Juice Bar Entry</li>
+                        </ul>
+                    </div>
+                    <a href="registration.html" class="btn">Select Plan</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Upper CTA Header Block -->
+    <section class="cta-section">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>Find Your Fit</h2>
+            <p>Ready to improve your mind, body and spirit? Find your fitness community today.</p>
+        </div>
+        <a href="registration.html" class="btn-join">Register Now</a>
+    </section>
+
+    <!-- Structural Footer Component -->
+    <footer class="footer-section" id="contact">
+        
+        <!-- Column 1: Branding and Nextdoor Badge -->
+        <div class="footer-brand-col">
+            <div class="logo-placeholder">
+                GOLDEN<span>HOURS</span>
+            </div>
+            
+            <div class="badge-nextdoor">
+                <div class="badge-award">
+                    <i class="fa-solid fa-trophy"></i>
+                    2025 WINNER
+                </div>
+                <div class="badge-text">
+                    Neighborhood FAVE
+                    <span><i class="fa-solid fa-house"></i> Nextdoor</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 2: Contact Specifications -->
+        <div class="footer-col">
+            <h3>Contact Us</h3>
+            <p>The Golden hours</p>
+            <p>703-266-0118</p>
+            <p>info@goldenhours.com</p>
+            <p style="margin-top: 15px;">101, beside Khel Gaon Public School<br>Bajha, Prayagraj</p>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <!-- Column 3: Hours of Operation Matrix -->
+        <div class="footer-col">
+            <h3>Hours of Operation</h3>
+            <p><strong>Sundays:</strong> 1PM - 10PM</p>
+            <p><strong>Monday - Friday:</strong> 5AM - 11PM</p>
+            <p><strong>Saturday:</strong> 7AM - 10PM</p>
+            <p style="margin-top: 15px; font-style: italic; color: #aaaaaa;">Drop-In Hours: Call for availability</p>
+        </div>
+
+        <!-- Column 4: Auxiliary Navigation Map -->
+        <div class="footer-col">
+            <h3>Membership</h3>
+            <ul>
+                <li><a href="#">Login</a></li>
+                <li><a href="#">Download Our App</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Member Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Utility Back to Top anchor UI -->
+        <a href="#home" class="scroll-top"><i class="fa-solid fa-chevron-up"></i></a>
+    </footer>
+
+    <!-- Scroll Animation Library Script -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true
+      });
+    </script>
+</body>
+</html>

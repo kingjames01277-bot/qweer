@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claim Free Day Pass - Golden Hours Gym</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --text-main: #ffffff;
+      --text-muted: #a0a0ab;
+      --gold-primary: #ffb703;
+      --gold-glow: rgba(255, 183, 3, 0.45);
+      --border-color: #24242c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    .form-container {
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      max-width: 550px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 183, 3, 0.15);
+      color: var(--gold-primary);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      border: 1px solid var(--gold-primary);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    select option {
+      background: var(--bg-dark);
+      color: var(--text-main);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold-primary);
+      color: #000000;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px var(--gold-primary);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note a {
+      color: var(--gold-primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="badge">🎁 Free Pass</div>
+  <h1>Claim Your Free Trial Pass</h1>
+  <p class="subtitle">Experience Golden Hours Gym for 1 day completely free. No commitment required.</p>
+
+  <form id="freePassForm" onsubmit="submitFreePass(event)">
+    <div class="input-group">
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      
+      <select id="preferredClass" required>
+        <option value="" disabled selected>Select Preferred Experience</option>
+        <option value="Gym Floor Access">1-Day General Gym Access</option>
+        <option value="HIIT & Cardio">HIIT & Group Cardio Class</option>
+        <option value="Strength Training">Guided Strength & Powerlifting</option>
+        <option value="Yoga & Mobility">Yoga & Recovery Session</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-submit">Claim Free Trial →</button>
+  </form>
+
+  <p class="footer-note">Ready to become a full member? <a href="registration.html">Register here</a></p>
+</div>
+<script>
+  function submitFreePass(event) {
+    event.preventDefault();
+
+    // 1. Build the payload matching your backend Schema
+    const payload = {
+      fullName: document.getElementById('fullName').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      chosenPlan: document.getElementById('preferredClass') ? document.getElementById('preferredClass').value : '1-Day Free Pass',
+      paymentMethod: 'FREE_TRIAL_PASS',
+      amountPaid: '₹0.00'
+    };
+
+    // 2. Point directly to your local endpoint (or relative path '/api/register-member')
+    const CLOUD_API_URL = '/api/register-member';
+
+    // 3. Post data to the server
+    fetch(CLOUD_API_URL, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json' 
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json();
+    })
+    .then(data => {
+      if (data.success) {
+        sessionStorage.setItem('userEmail', payload.email);
+        sessionStorage.setItem('userName', payload.fullName);
+        
+        window.location.replace('final_success.html');
+      } else {
+        alert('Registration failed: ' + data.message);
+      }
+    })
+    .catch(err => {
+      console.error('Synchronization error:', err);
+      alert('Unable to connect to the server. Please check terminal logs.');
+    });
+  }
+</script>
+</body>
+</html>

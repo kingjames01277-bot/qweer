@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPI Payment - Golden Hours Gym</title>
+  <!-- Include QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --text-main: #ffffff;
+      --text-muted: #a0a0ab;
+      --gold-primary: #ffb703;
+      --gold-glow: rgba(255, 183, 3, 0.45);
+      --border-color: #24242c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .payment-box {
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .amount-text {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .amount-text strong {
+      color: var(--gold-primary);
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .payment-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-primary);
+      color: #000000;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .qr-wrapper {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 10px auto 18px auto;
+      box-shadow: 0 0 20px var(--gold-glow);
+      border: 2px solid var(--gold-primary);
+    }
+
+    #qrcode { display: flex; justify-content: center; }
+
+    .scan-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--gold-primary);
+      color: #000000;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px var(--gold-primary);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+<body>
+<div class="payment-box">
+  <h2>Pay Securely via UPI</h2>
+  <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">🔒 256-Bit Bank Level Encryption | Official Gym Authorization</p>
+  <span>✓ Instant Activation</span>
+  <span>✓ 100% Secure UPI</span>
+  <span>✓ No Hidden Fees</span>
+  <p class="amount-text">Amount Due: <strong id="displayAmount">₹0.00</strong></p>
+
+  <!-- Payment Method Tabs -->
+  <div class="payment-tabs">
+    <button type="button" id="tabBtnIntent" class="tab-btn active" onclick="switchTab('intent')">Direct UPI App</button>
+    <button type="button" id="tabBtnQr" class="tab-btn" onclick="switchTab('qr')">QR Code</button>
+  </div>
+
+  <!-- TAB 1: DIRECT INTENT -->
+  <div id="tab-intent" class="tab-content active">
+    <p class="scan-note">Click below to open Google Pay, PhonePe, Paytm, or your Bank App directly with pre-selected payment details.</p>
+    <div class="btn-group">
+      <button type="button" onclick="openUPIApp()">OPEN UPI APP MENU</button>
+    </div>
+  </div> <!-- Proper closure added here -->
+
+  <!-- TAB 2: QR CODE -->
+  <div id="tab-qr" class="tab-content" style="display: none;">
+    <div class="qr-wrapper" style="text-align: center; padding: 15px 0;">
+      <img id="upiQrImg" src="" alt="UPI QR Code" style="max-width: 220px; width: 100%; border-radius: 8px; border: 1px solid #ccc; display: inline-block;" />
+    </div>
+    <p class="scan-note">Scan QR with Google Pay, PhonePe, Paytm, or BHIM</p>
+    <div class="btn-group">
+      <button type="button" class="btn btn-secondary" onclick="completeRegistration('UPI QR Scan');">I Have Completed Payment</button>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Fetch saved total from registration
+    const rawTotal = sessionStorage.getItem('totalPrice') || '1500.00';
+    
+    // 2. Ensure clean Rupee formatting
+    const cleanAmount = String(rawTotal).replace(/[^0-9.-]+/g, '');
+    const numericTotal = parseFloat(cleanAmount) || 1500.00;
+    const formattedAmount = `₹${numericTotal.toFixed(2)}`;
+
+    // 3. Update UI element displays
+    const setSafeText = (selector, text) => {
+      const elements = document.querySelectorAll(selector);
+      elements.forEach(el => {
+        if (el) el.innerText = text;
+      });
+    };
+
+    setSafeText('.amount-due', `Amount Due: ${formattedAmount}`);
+    setSafeText('#displayAmount', formattedAmount);
+    setSafeText('#upiAmountDisplay', formattedAmount);
+
+    // 4. Pre-generate QR Code URL
+    generateQRCode(numericTotal);
+  });
+
+  // Tab Switcher Function
+  function switchTab(tabType) {
+    const tabIntent = document.getElementById('tab-intent');
+    const tabQr = document.getElementById('tab-qr');
+    const btnIntent = document.getElementById('tabBtnIntent');
+    const btnQr = document.getElementById('tabBtnQr');
+
+    if (tabType === 'qr') {
+      if (tabIntent) {
+        tabIntent.style.display = 'none';
+        tabIntent.classList.remove('active');
+      }
+      if (tabQr) {
+        tabQr.style.display = 'block';
+        tabQr.classList.add('active');
+      }
+      if (btnIntent) btnIntent.classList.remove('active');
+      if (btnQr) btnQr.classList.add('active');
+    } else {
+      if (tabIntent) {
+        tabIntent.style.display = 'block';
+        tabIntent.classList.add('active');
+      }
+      if (tabQr) {
+        tabQr.style.display = 'none';
+        tabQr.classList.remove('active');
+      }
+      if (btnIntent) btnIntent.classList.add('active');
+      if (btnQr) btnQr.classList.remove('active');
+    }
+  }
+
+  // Generates QuickChart UPI QR Code Image
+  function generateQRCode(amount) {
+    const upiID = 'yourgymvpa@upi'; // Replace with actual merchant UPI ID
+    const payeeName = 'Golden Hours Gym';
+    const upiURI = `upi://pay?pa=${encodeURIComponent(upiID)}&pn=${encodeURIComponent(payeeName)}&am=${amount.toFixed(2)}&cu=INR`;
+
+    const qrImg = document.getElementById('upiQrImg');
+    if (qrImg) {
+      qrImg.src = `https://quickchart.io/qr?text=${encodeURIComponent(upiURI)}&size=250`;
+    }
+  }
+
+  // Opens Native Mobile UPI Intent App
+  function openUPIApp() {
+    const rawTotal = sessionStorage.getItem('totalPrice') || '1500.00';
+    const cleanAmount = String(rawTotal).replace(/[^0-9.-]+/g, '');
+    const amount = parseFloat(cleanAmount) || 1500.00;
+
+    const upiID = 'yourgymvpa@upi'; // Replace with actual merchant UPI ID
+    const payeeName = 'Golden Hours Gym';
+    const transactionNote = 'Gym Membership Fee';
+
+    const upiURI = `upi://pay?pa=${encodeURIComponent(upiID)}&pn=${encodeURIComponent(payeeName)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
+
+    window.location.href = upiURI;
+  }
+
+  // Backend submission handler
+  function completeRegistration(paymentType) {
+    const firstName = sessionStorage.getItem('firstName') || '';
+    const lastName = sessionStorage.getItem('lastName') || '';
+    const fullName = `${firstName} ${lastName}`.trim() || 'Gym Member';
+
+    const rawTotal = sessionStorage.getItem('totalPrice') || '1500.00';
+    const cleanAmount = String(rawTotal).replace(/[^0-9.-]+/g, '');
+    const numericTotal = parseFloat(cleanAmount) || 1500.00;
+    const formattedAmountPaid = `₹${numericTotal.toFixed(2)}`;
+
+    const payload = {
+      fullName: fullName,
+      email: sessionStorage.getItem('email') || 'member@example.com',
+      phone: sessionStorage.getItem('cellPhone') || '',
+      chosenPlan: sessionStorage.getItem('chosenPlan') || 'STANDARD',
+      commitmentMonths: Number(sessionStorage.getItem('commitmentMonths')) || 3,
+      addonPT: sessionStorage.getItem('addonPT') === 'true',
+      addonDiet: sessionStorage.getItem('addonDiet') === 'true',
+      referralCode: sessionStorage.getItem('referralCode') || '',
+      paymentMethod: paymentType || 'UPI Direct Intent',
+      amountPaid: formattedAmountPaid
+    };
+
+    fetch('/api/register-member', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Server error during registration');
+      return response.json();
+    })
+    .then(data => {
+      if (data.success) {
+        window.location.replace('final_success.html');
+      } else {
+        alert('Registration failed: ' + data.message);
+      }
+    })
+    .catch(err => {
+      console.error('Submission Error:', err);
+      alert('Unable to process registration. Check browser console logs.');
+    });
+  }
+</script>
+</body>
+</html>

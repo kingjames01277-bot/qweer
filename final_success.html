@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Complete</title>
+  <style>
+    /* ==========================================
+       1. CORE DARK MODE & GOLDEN NEON VARIABLES
+       ========================================== */
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --text-main: #ffffff;
+      --text-muted: #a0a0ab;
+      --gold-primary: #ffb703; /* Electric Gold */
+      --gold-glow: rgba(255, 183, 3, 0.45);
+      --border-color: #24242c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* ==========================================
+       2. CONTAINER & CONGRATULATIONS CARD
+       ========================================== */
+    .form-container {
+      max-width: 650px;
+      margin: 60px auto 0 auto;
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 64px;
+      color: var(--gold-primary);
+      text-shadow: 0 0 20px var(--gold-glow);
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Consolidated Layout Card Pane */
+    .merged-info-card {
+      background-color: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 26px;
+      text-align: left;
+      margin-bottom: 35px;
+    }
+
+    .welcome-message {
+      color: var(--text-main);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-top: 0;
+      margin-bottom: 22px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 18px;
+    }
+
+    .welcome-message strong {
+      color: var(--gold-primary);
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .merged-info-card h3 {
+      margin-top: 0;
+      color: var(--gold-primary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    .merged-info-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .merged-info-card li {
+      margin-bottom: 12px;
+    }
+
+    .merged-info-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .merged-info-card strong {
+      color: var(--text-main);
+    }
+
+    /* ==========================================
+       3. NAVIGATION BUTTONS
+       ========================================== */
+    .btn-home {
+      display: inline-block;
+      background-color: var(--gold-primary);
+      color: #000000;
+      padding: 14px 35px;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 15px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-home:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px var(--gold-primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <!-- Status Mark Indicator -->
+  <div class="success-icon">✓</div>
+  
+  <!-- Main Header View -->
+  <h1>Registration Complete!</h1>
+  
+  <!-- Single Consolidated Layout Card -->
+  <div class="merged-info-card">
+    <!-- Custom Congratulatory Phrasing Block inside the card -->
+    <p class="welcome-message">
+      Congratulations on joining our membership, we will try to make you, the physical best version of yourself. 
+      Our <strong>GOLDEN HOURS</strong> guide will contact you within 24 hours.
+    </p>
+
+    <!-- Important Information Guidelines nested cleanly under a border separator -->
+    <h3>Important Information</h3>
+    <ul>
+      <li><strong>Check Your Inbox:</strong> A digital copy of your signed membership contract and waiver agreement details has been sent to your registered email address.</li>
+      <li><strong>Gym Access Keys:</strong> Your temporary facility gate access barcode can be found inside our web tracking system application window portal profile.</li>
+      <li><strong>Cash Handled Accounts:</strong> If you selected pay at the gym, please stop directly by the reception desk during your upcoming first gym visit parameters.</li>
+    </ul>
+  </div>
+
+  <!-- Route Trigger Home Back-Link Option -->
+  <a href="index.html" class="btn-home">Return to Home</a>
+</div>
+
+</body>
+</html>

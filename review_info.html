@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Registration - nZone Gym</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --text-main: #ffffff;
+      --text-muted: #a0a0ab;
+      --gold-primary: #ffb703;
+      --gold-glow: rgba(255, 183, 3, 0.45);
+      --border-color: #24242c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+
+    .review-container {
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      max-width: 650px;
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px;
+    }
+
+    .info-item {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .info-item.full-width {
+      grid-column: span 2;
+    }
+
+    .info-item span {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      background: var(--gold-primary);
+      color: #000000;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px var(--gold-glow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px var(--gold-primary);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="review-container">
+  <h2>Review Your Details</h2>
+  <p class="subtitle">Please verify your information before final confirmation.</p>
+
+  <!-- Personal Information -->
+  <div class="section-title">Personal Information</div>
+  <div class="info-grid">
+    <div class="info-item">First Name: <span id="reviewFirstName">-</span></div>
+    <div class="info-item">Last Name: <span id="reviewLastName">-</span></div>
+    <div class="info-item">Date of Birth: <span id="reviewDob">-</span></div>
+    <div class="info-item">Gender: <span id="reviewGender">-</span></div>
+    <div class="info-item">Email: <span id="reviewEmail">-</span></div>
+    <div class="info-item">Cell Phone: <span id="reviewPhone">-</span></div>
+  </div>
+
+  <!-- Address Details -->
+  <div class="section-title">Address</div>
+  <div class="info-grid">
+    <div class="info-item full-width">Street: <span id="reviewStreet">-</span></div>
+    <div class="info-item">City: <span id="reviewCity">-</span></div>
+    <div class="info-item">Zip Code: <span id="reviewZip">-</span></div>
+  </div>
+
+  <!-- Emergency Contact -->
+  <div class="section-title">Emergency Contact</div>
+  <div class="info-grid">
+    <div class="info-item">Contact Name: <span id="reviewEmergencyName">-</span></div>
+    <div class="info-item">Contact Phone: <span id="reviewEmergencyPhone">-</span></div>
+  </div>
+
+  <!-- Membership & Payment Plan -->
+  <div class="section-title">Membership & Payment</div>
+  <div class="info-grid">
+    <div class="info-item">Selected Plan: <span id="reviewPlan">-</span></div>
+    <div class="info-item">Total Price: <span id="reviewTotalPrice">-</span></div>
+    <div class="info-item">Payment Method: <span id="reviewPaymentMethod">-</span></div>
+    <div class="info-item">Signature: <span id="reviewSignature">-</span></div>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="btn-group">
+    <button type="button" class="btn btn-secondary" onclick="backToEdit()">← Back to Edit</button>
+    <button type="button" class="btn" onclick="proceedToContract()">Confirm & Proceed →</button>
+  </div>
+</div>
+
+<script>
+  // Populate fields dynamically from sessionStorage on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    function setField(id, value) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.innerText = value || 'N/A';
+      }
+    }
+
+    // 1. Personal Information
+    setField('reviewFirstName', sessionStorage.getItem('firstName'));
+    setField('reviewLastName', sessionStorage.getItem('lastName'));
+    setField('reviewDob', sessionStorage.getItem('dob'));
+    setField('reviewGender', sessionStorage.getItem('gender'));
+    setField('reviewEmail', sessionStorage.getItem('email'));
+    setField('reviewPhone', sessionStorage.getItem('cellPhone'));
+
+    // 2. Address Details
+    setField('reviewStreet', sessionStorage.getItem('street'));
+    setField('reviewCity', sessionStorage.getItem('city'));
+    setField('reviewZip', sessionStorage.getItem('zip'));
+
+    // 3. Emergency Contact
+    setField('reviewEmergencyName', sessionStorage.getItem('emergencyName'));
+    setField('reviewEmergencyPhone', sessionStorage.getItem('emergencyPhone'));
+
+    // 4. Membership Plan & Pricing
+    setField('reviewPlan', sessionStorage.getItem('chosenPlan'));
+    setField('reviewTotalPrice', '$' + (sessionStorage.getItem('totalPrice') || '75.00'));
+
+    // 5. Payment & Signature
+    setField('reviewPaymentMethod', sessionStorage.getItem('paymentMethod') || 'Not Selected Yet');
+    setField('reviewSignature', sessionStorage.getItem('signatureName') || 'Pending Signature');
+  });
+
+  // Redirect back to registration page to make edits (preserves sessionStorage)
+  function backToEdit() {
+    window.location.href = 'registration.html';
+  }
+
+  // Redirect forward to contract page
+  function proceedToContract() {
+    window.location.href = 'contract.html';
+  }
+</script>
+
+</body>
+</html>
